@@ -1,0 +1,287 @@
+/* assets/css/style.css */
+
+:root {
+    --primary-color: #6F4E37;
+    /* Coffee Brown */
+    --primary-hover: #4A3525;
+    --success-color: #00b894;
+    --danger-color: #d63031;
+    --text-color: #2d3436;
+    --text-muted: #636e72;
+    --bg-color: #FDFBF7;
+    /* Creamy White */
+    --card-bg: #ffffff;
+    --navbar-bg: #6F4E37;
+    /* Brown Header as requested */
+    --shadow-sm: 0 4px 6px rgba(111, 78, 55, 0.05);
+    /* Tinted Shadow */
+    --shadow-md: 0 10px 15px rgba(111, 78, 55, 0.1);
+    --radius: 12px;
+}
+
+body.dark-mode {
+    --primary-color: #d2b48c;
+    /* Tan */
+    --primary-hover: #e5ccaa;
+    --text-color: #f5f5f5;
+    --text-muted: #b2bec3;
+    --bg-color: #2d241f;
+    /* Dark Coffee */
+    --card-bg: #3b302a;
+    --navbar-bg: #1f1815;
+    /* Darker Brown */
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+    /* Remove tap highlight on mobile */
+}
+
+/* Typography Extensions */
+@media (max-width: 768px) {
+    h1.display-4 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--navbar-bg) !important;
+    box-shadow: var(--shadow-sm);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.dropdown-item {
+    color: var(--text-color) !important;
+}
+
+.dropdown-item:hover {
+    color: var(--primary-color) !important;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+
+/* Cards */
+.card {
+    background-color: var(--card-bg);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-title {
+    font-weight: 700;
+}
+
+.badge {
+    padding: 0.5em 0.8em;
+    border-radius: 6px;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 6px rgba(108, 92, 231, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-rounded {
+    border-radius: 50px;
+}
+
+/* Hero Section Enhancement */
+.hero-section {
+    background: linear-gradient(135deg, #6F4E37 0%, #A0522D 100%);
+    color: white;
+    border-radius: var(--radius);
+    padding: 4rem 2rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 3rem 1.5rem;
+        text-align: center;
+    }
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1500&q=80') center/cover;
+    opacity: 0.2;
+    z-index: 0;
+}
+
+.hero-section>div {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile Bottom Navigation */
+.bottom-nav {
+    background-color: rgba(255, 255, 255, 0.9);
+    /* Glassmorphism fallback base */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 1000;
+    display: none;
+    justify-content: space-around;
+    padding: 0.75rem 0;
+    /* Increased padding */
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+    padding-bottom: env(safe-area-inset-bottom, 0.75rem);
+    /* iOS Safe Area */
+}
+
+/* Dark mode bottom nav */
+body.dark-mode .bottom-nav {
+    background-color: rgba(31, 24, 21, 0.9);
+    /* Dark theme base */
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.bottom-nav-item {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    /* Slightly smaller text */
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    padding: 5px 15px;
+    /* Wider touch target */
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    gap: 4px;
+}
+
+.bottom-nav-item:active {
+    transform: scale(0.95);
+}
+
+.bottom-nav-item.active {
+    color: var(--primary-color);
+    background-color: rgba(111, 78, 55, 0.08);
+    /* Subtle highlight */
+}
+
+body.dark-mode .bottom-nav-item.active {
+    background-color: rgba(210, 180, 140, 0.1);
+}
+
+.bottom-nav-item i {
+    font-size: 1.35rem;
+    /* Larger icons */
+    margin-bottom: 2px;
+}
+
+/* Dark Mode Overrides for Specific Elements */
+body.dark-mode .bottom-nav {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 991px) {
+
+    /* Show on tablet and mobile */
+    .bottom-nav {
+        display: flex;
+    }
+
+    body {
+        padding-bottom: 80px;
+    }
+
+    /* Hide desktop nav links on smaller screens if they are collapsible but we want to force bottom nav */
+    /* Note: MDB/Bootstrap handles desktop navbar collapse, so this is just for the bottom bar visibility */
+}
+
+/* Utility for Responsive Tables */
+.table-responsive-stack tr {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.table-responsive-stack td {
+    display: block;
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+
+    /* Custom utility for cart items or list items */
+    .responsive-item-row {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 1rem;
+    }
+
+    .responsive-item-row .col-md-2,
+    .responsive-item-row .col-md-4,
+    .responsive-item-row .text-end {
+        width: 100%;
+        text-align: left !important;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .responsive-item-row img {
+        width: 100px;
+        /* Fixed width for consistency */
+        height: auto;
+    }
+}
